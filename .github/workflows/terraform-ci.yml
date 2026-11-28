@@ -62,3 +62,4 @@ jobs:
         run: echo "No Terraform files found. Validation will run when configuration is added."
 # Retrigger after updating repository action permissions
 # Test comma-separated action allowlist
+# Retest after adding actions/cache/restore permission
