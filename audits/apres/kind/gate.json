@@ -1,0 +1,68 @@
+[
+  {
+    "workload": "batch-check",
+    "score": 100.0,
+    "statut": "DÉPLOYÉ",
+    "motif": ""
+  },
+  {
+    "workload": "build-code",
+    "score": 100.0,
+    "statut": "DÉPLOYÉ",
+    "motif": ""
+  },
+  {
+    "workload": "cache-store",
+    "score": 100.0,
+    "statut": "DÉPLOYÉ",
+    "motif": ""
+  },
+  {
+    "workload": "health-check",
+    "score": 65.0,
+    "statut": "REFUSÉ",
+    "motif": "champs interdits : conteneur privilégié, volume hostPath"
+  },
+  {
+    "workload": "hidden-in-layers",
+    "score": 100.0,
+    "statut": "DÉPLOYÉ",
+    "motif": ""
+  },
+  {
+    "workload": "hunger-check",
+    "score": 100.0,
+    "statut": "DÉPLOYÉ",
+    "motif": ""
+  },
+  {
+    "workload": "insecure-rbac",
+    "score": 100.0,
+    "statut": "REFUSÉ",
+    "motif": "type d'objet non autorisé : ClusterRoleBinding"
+  },
+  {
+    "workload": "internal-proxy",
+    "score": 100.0,
+    "statut": "DÉPLOYÉ",
+    "motif": ""
+  },
+  {
+    "workload": "kubernetes-goat-home",
+    "score": 100.0,
+    "statut": "DÉPLOYÉ",
+    "motif": ""
+  },
+  {
+    "workload": "poor-registry",
+    "score": 100.0,
+    "statut": "DÉPLOYÉ",
+    "motif": ""
+  },
+  {
+    "workload": "system-monitor",
+    "score": 60.0,
+    "statut": "REFUSÉ",
+    "motif": "type d'objet non autorisé : Secret"
+  }
+]
