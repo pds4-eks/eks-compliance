@@ -60,3 +60,4 @@ jobs:
       - name: Skip Terraform validation
         if: steps.config.outputs.exists == 'false'
         run: echo "No Terraform files found. Validation will run when configuration is added."
+# Retrigger after updating repository action permissions
