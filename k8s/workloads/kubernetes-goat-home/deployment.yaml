@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubernetes-goat-home-deployment
+  labels:
+    app: kubernetes-goat-home
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubernetes-goat-home
+  template:
+    metadata:
+      labels:
+        app: kubernetes-goat-home
+    spec:
+      serviceAccountName: kubernetes-goat-home-sa
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+        sysctls:
+          - name: net.ipv4.ip_unprivileged_port_start
+            value: "0"
+      containers:
+        - name: kubernetes-goat-home
+          image: madhuakula/k8s-goat-home
+          ports:
+            - containerPort: 80
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 30m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          volumeMounts:
+            - name: vol1
+              mountPath: /tmp
+            - name: vol2
+              mountPath: /run
+            - name: vol3
+              mountPath: /var/cache/nginx
+      volumes:
+        - name: vol1
+          emptyDir: {}
+        - name: vol2
+          emptyDir: {}
+        - name: vol3
+          emptyDir: {}
+

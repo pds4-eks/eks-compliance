@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: build-code-deployment
+  labels:
+    app: build-code
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: build-code
+  template:
+    metadata:
+      labels:
+        app: build-code
+    spec:
+      serviceAccountName: build-code-sa
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: build-code
+          image: madhuakula/k8s-goat-build-code
+          ports:
+            - containerPort: 3000
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 30m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - name: vol1
+              mountPath: /tmp
+      volumes:
+        - name: vol1
+          emptyDir: {}
+

@@ -1,0 +1,9 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: batch-check-isolation
+spec:
+  podSelector:
+    matchLabels:
+      app: batch-check
+  policyTypes: ["Ingress", "Egress"]

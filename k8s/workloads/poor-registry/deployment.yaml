@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poor-registry-deployment
+  labels:
+    app: poor-registry
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poor-registry
+  template:
+    metadata:
+      labels:
+        app: poor-registry
+    spec:
+      serviceAccountName: poor-registry-sa
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: poor-registry
+          image: madhuakula/k8s-goat-poor-registry
+          ports:
+            - containerPort: 5000
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 30m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - name: vol1
+              mountPath: /tmp
+      volumes:
+        - name: vol1
+          emptyDir: {}
+

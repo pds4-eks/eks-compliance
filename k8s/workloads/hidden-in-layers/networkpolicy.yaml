@@ -1,0 +1,9 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: hidden-in-layers-isolation
+spec:
+  podSelector:
+    matchLabels:
+      app: hidden-in-layers
+  policyTypes: ["Ingress", "Egress"]
