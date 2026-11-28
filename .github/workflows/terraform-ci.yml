@@ -1,0 +1,62 @@
+
+name: Terraform CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'terraform/**'
+      - '.github/workflows/terraform-ci.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'terraform/**'
+      - '.github/workflows/terraform-ci.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-check:
+    name: Terraform Format and Validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Terraform configuration
+        id: config
+        run: |
+          if find terraform -type f -name '*.tf' -print -quit | grep -q .; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Terraform
+        if: steps.config.outputs.exists == 'true'
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Format Check
+        if: steps.config.outputs.exists == 'true'
+        run: terraform fmt -check -recursive terraform/
+
+      - name: Terraform Init
+        if: steps.config.outputs.exists == 'true'
+        working-directory: terraform
+        run: terraform init -backend=false
+
+      - name: Terraform Validate
+        if: steps.config.outputs.exists == 'true'
+        working-directory: terraform
+        run: terraform validate
+
+      - name: Skip Terraform validation
+        if: steps.config.outputs.exists == 'false'
+        run: echo "No Terraform files found. Validation will run when configuration is added."
