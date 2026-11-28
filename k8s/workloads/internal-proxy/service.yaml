@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: internal-proxy-api-service
+spec:
+  type: ClusterIP
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+  selector:
+    app: internal-proxy
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: internal-proxy-info-app-service
+spec:
+  type: ClusterIP
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
+  selector:
+    app: internal-proxy
