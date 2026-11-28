@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: cache-store-isolation
+spec:
+  podSelector:
+    matchLabels:
+      app: cache-store
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              cache-client: "true"
+      ports:
+        - protocol: TCP
+          port: 6379
