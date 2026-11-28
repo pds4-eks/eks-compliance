@@ -1,0 +1,56 @@
+
+name: Kubernetes Manifest Validation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'k8s/**/*.yaml'
+      - 'k8s/**/*.yml'
+      - '.github/workflows/kubernetes-validation.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'k8s/**/*.yaml'
+      - 'k8s/**/*.yml'
+      - '.github/workflows/kubernetes-validation.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kubeconform:
+    name: Validate Kubernetes manifests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Find Kubernetes manifests
+        id: manifests
+        run: |
+          if find k8s -type f \( -name '*.yaml' -o -name '*.yml' \) \
+            -not -path '*/goat/original/*' \
+            -print -quit | grep -q .; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate Kubernetes manifests
+        if: steps.manifests.outputs.exists == 'true'
+        run: |
+          find k8s -type f \( -name '*.yaml' -o -name '*.yml' \) \
+            -not -path '*/goat/original/*' \
+            -print0 | xargs -0 go run github.com/yannh/kubeconform/cmd/kubeconform@v0.6.7 -strict -summary
+
+      - name: Skip validation
+        if: steps.manifests.outputs.exists == 'false'
+        run: echo "No Kubernetes manifests found. Validation will run when manifests are added."
+
