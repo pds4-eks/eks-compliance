@@ -1,0 +1,3 @@
+# Copiez en backend.hcl et remplacez les valeurs (sortie du bootstrap : terraform output).
+bucket = "pds-tfstate-CHOISIR-UN-SUFFIXE-UNIQUE"
+region = "eu-north-1"
