@@ -1,0 +1,4 @@
+# Copiez ce fichier en terraform.tfvars, puis remplacez les valeurs.
+# terraform.tfvars est ignoré par Git : il ne part jamais sur GitHub.
+region            = "eu-north-1"
+state_bucket_name = "PDS-tfstate-CHOISIR-UN-SUFFIXE-UNIQUE"
