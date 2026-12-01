@@ -1,0 +1,10 @@
+IMAGE                      CRIT  HIGH  CRIT_corrigeables  CRIT_systeme  CRIT_applicatif
+batch-check-20261130       15    127   15                 3             12
+build-code-20261130        21    135   21                 9             12
+cache-store-20261130       0     4     0                  0             0
+hidden-in-layers-20261130  0     4     0                  0             0
+home-20261130              2     23    2                  2             0
+hunger-check-20261130      0     8     0                  0             0
+info-app-20261130          3     15    3                  3             0
+internal-api-20261130      4     51    4                  2             2
+poor-registry-20261130     5     66    5                  1             4

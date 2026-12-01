@@ -1,0 +1,9 @@
+batch-check-20261130  findings=0  {}
+build-code-20261130  findings=0  {}
+cache-store-20261130  findings=0  {}
+hidden-in-layers-20261130  findings=0  {}
+home-20261130  findings=31  {"HIGH":14,"MEDIUM":12,"LOW":2,"CRITICAL":3}
+hunger-check-20261130  findings=100  {"HIGH":248,"MEDIUM":306,"LOW":55,"UNDEFINED":19,"CRITICAL":52}
+info-app-20261130  findings=0  {}
+internal-api-20261130  findings=42  {"HIGH":18,"MEDIUM":17,"LOW":4,"CRITICAL":3}
+poor-registry-20261130  findings=0  {}

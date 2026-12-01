@@ -1,0 +1,1203 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "c6985b6df",
+                    "trivy-operator.resource.kind": "NetworkPolicy",
+                    "trivy-operator.resource.name": "batch-check-isolation",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "networkpolicy-batch-check-isolation",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "networking.k8s.io/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "NetworkPolicy",
+                        "name": "batch-check-isolation",
+                        "uid": "0a1b36de-e722-48de-a3ff-4683e57e428e"
+                    }
+                ],
+                "resourceVersion": "23459",
+                "uid": "7d5795ac-cd80-4564-8c75-48adf564551b"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "548646d689",
+                    "trivy-operator.resource.kind": "NetworkPolicy",
+                    "trivy-operator.resource.name": "build-code-isolation",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "networkpolicy-build-code-isolation",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "networking.k8s.io/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "NetworkPolicy",
+                        "name": "build-code-isolation",
+                        "uid": "73b8143e-bc18-4cee-83e7-699d2194adf4"
+                    }
+                ],
+                "resourceVersion": "23466",
+                "uid": "5fb5b711-c4c8-454d-aa4d-1988e52228cf"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "5799889bc4",
+                    "trivy-operator.resource.kind": "NetworkPolicy",
+                    "trivy-operator.resource.name": "cache-store-isolation",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "networkpolicy-cache-store-isolation",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "networking.k8s.io/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "NetworkPolicy",
+                        "name": "cache-store-isolation",
+                        "uid": "cfe18bea-b13d-4ec2-94e8-cdbeecb8e6ea"
+                    }
+                ],
+                "resourceVersion": "23422",
+                "uid": "415d668e-790e-427b-abdb-54b36686d7eb"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "59878666d9",
+                    "trivy-operator.resource.kind": "NetworkPolicy",
+                    "trivy-operator.resource.name": "hidden-in-layers-isolation",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "networkpolicy-hidden-in-layers-isolation",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "networking.k8s.io/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "NetworkPolicy",
+                        "name": "hidden-in-layers-isolation",
+                        "uid": "470e77f3-c8e2-47ba-b801-6982fba7ccfc"
+                    }
+                ],
+                "resourceVersion": "23424",
+                "uid": "75cba0cd-5ada-4528-a7f7-3f8ec014dea7"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "db88699f8",
+                    "trivy-operator.resource.kind": "NetworkPolicy",
+                    "trivy-operator.resource.name": "hunger-check-isolation",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "networkpolicy-hunger-check-isolation",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "networking.k8s.io/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "NetworkPolicy",
+                        "name": "hunger-check-isolation",
+                        "uid": "bcb09aed-b97f-4c80-99dc-a46558c0c58b"
+                    }
+                ],
+                "resourceVersion": "23437",
+                "uid": "c6c91f1b-7522-4224-b006-f0fb061ded42"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "6c9cb67c5c",
+                    "trivy-operator.resource.kind": "NetworkPolicy",
+                    "trivy-operator.resource.name": "internal-proxy-isolation",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "networkpolicy-internal-proxy-isolation",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "networking.k8s.io/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "NetworkPolicy",
+                        "name": "internal-proxy-isolation",
+                        "uid": "0680b224-e6b8-4c78-b092-5a35fbc0a493"
+                    }
+                ],
+                "resourceVersion": "23441",
+                "uid": "e858b185-bb00-46dc-8c4b-2bb1673a63aa"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "5786c74564",
+                    "trivy-operator.resource.kind": "NetworkPolicy",
+                    "trivy-operator.resource.name": "kubernetes-goat-home-isolation",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "networkpolicy-kubernetes-goat-home-isolation",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "networking.k8s.io/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "NetworkPolicy",
+                        "name": "kubernetes-goat-home-isolation",
+                        "uid": "b403703f-3905-491c-a5ef-7a03485ce538"
+                    }
+                ],
+                "resourceVersion": "23449",
+                "uid": "8d9b7b7f-cce3-4a9e-a57e-f09c5726785c"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "65876b98dd",
+                    "trivy-operator.resource.kind": "NetworkPolicy",
+                    "trivy-operator.resource.name": "poor-registry-isolation",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "networkpolicy-poor-registry-isolation",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "networking.k8s.io/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "NetworkPolicy",
+                        "name": "poor-registry-isolation",
+                        "uid": "32526611-7a50-4fef-ab90-afaf389efb2f"
+                    }
+                ],
+                "resourceVersion": "23451",
+                "uid": "0e9bd8f1-0297-473d-af2a-c59020b94276"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "5f4ddfcd9",
+                    "trivy-operator.resource.kind": "ReplicaSet",
+                    "trivy-operator.resource.name": "build-code-deployment-67d687f4db",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "replicaset-build-code-deployment-67d687f4db",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "build-code-deployment-67d687f4db",
+                        "uid": "4522bbea-cfd5-488f-b709-90b85579aab5"
+                    }
+                ],
+                "resourceVersion": "23421",
+                "uid": "b42ebff2-b009-4bd9-ac07-bec918c5b5a9"
+            },
+            "report": {
+                "checks": [
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0125",
+                        "description": "Ensure that all containers use images only from trusted registry domains.",
+                        "messages": [
+                            "Container build-code in replicaset build-code-deployment-67d687f4db (namespace: goat-secure) uses an image from an untrusted registry."
+                        ],
+                        "remediation": "Use images from trusted registries.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Restrict container images to trusted registries"
+                    },
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0013",
+                        "description": "It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.",
+                        "messages": [
+                            "Container 'build-code' of ReplicaSet 'build-code-deployment-67d687f4db' should specify an image tag"
+                        ],
+                        "remediation": "Use a specific container image tag that is not 'latest'.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Image tag \":latest\" used"
+                    }
+                ],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 2
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "bb84d7485",
+                    "trivy-operator.resource.kind": "ReplicaSet",
+                    "trivy-operator.resource.name": "cache-store-deployment-74c64567db",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "replicaset-cache-store-deployment-74c64567db",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "cache-store-deployment-74c64567db",
+                        "uid": "13e505f6-fa0f-4589-9c7c-ae6f591faefb"
+                    }
+                ],
+                "resourceVersion": "23438",
+                "uid": "200916c6-8422-4099-bf31-eeeaef4415b3"
+            },
+            "report": {
+                "checks": [
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0125",
+                        "description": "Ensure that all containers use images only from trusted registry domains.",
+                        "messages": [
+                            "Container cache-store in replicaset cache-store-deployment-74c64567db (namespace: goat-secure) uses an image from an untrusted registry."
+                        ],
+                        "remediation": "Use images from trusted registries.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Restrict container images to trusted registries"
+                    },
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0013",
+                        "description": "It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.",
+                        "messages": [
+                            "Container 'cache-store' of ReplicaSet 'cache-store-deployment-74c64567db' should specify an image tag"
+                        ],
+                        "remediation": "Use a specific container image tag that is not 'latest'.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Image tag \":latest\" used"
+                    }
+                ],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 2
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "69f9dc6b6f",
+                    "trivy-operator.resource.kind": "ReplicaSet",
+                    "trivy-operator.resource.name": "hunger-check-deployment-78b9bb4b54",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "replicaset-hunger-check-deployment-78b9bb4b54",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "hunger-check-deployment-78b9bb4b54",
+                        "uid": "c468367e-b70c-4d54-a972-923d777b6d29"
+                    }
+                ],
+                "resourceVersion": "23446",
+                "uid": "5db6bbcd-8f01-47a1-9996-3b1dde7e9f63"
+            },
+            "report": {
+                "checks": [
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0125",
+                        "description": "Ensure that all containers use images only from trusted registry domains.",
+                        "messages": [
+                            "Container hunger-check in replicaset hunger-check-deployment-78b9bb4b54 (namespace: goat-secure) uses an image from an untrusted registry."
+                        ],
+                        "remediation": "Use images from trusted registries.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Restrict container images to trusted registries"
+                    },
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0013",
+                        "description": "It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.",
+                        "messages": [
+                            "Container 'hunger-check' of ReplicaSet 'hunger-check-deployment-78b9bb4b54' should specify an image tag"
+                        ],
+                        "remediation": "Use a specific container image tag that is not 'latest'.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Image tag \":latest\" used"
+                    }
+                ],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 2
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "76794f97bf",
+                    "trivy-operator.resource.kind": "ReplicaSet",
+                    "trivy-operator.resource.name": "internal-proxy-deployment-d9df78685",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "replicaset-internal-proxy-deployment-d9df78685",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "internal-proxy-deployment-d9df78685",
+                        "uid": "c84b1f41-3524-4232-85b8-228288c5a2a9"
+                    }
+                ],
+                "resourceVersion": "23452",
+                "uid": "ea5840eb-15db-4fd8-a0b7-6f3f8a039469"
+            },
+            "report": {
+                "checks": [
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0125",
+                        "description": "Ensure that all containers use images only from trusted registry domains.",
+                        "messages": [
+                            "Container info-app in replicaset internal-proxy-deployment-d9df78685 (namespace: goat-secure) uses an image from an untrusted registry."
+                        ],
+                        "remediation": "Use images from trusted registries.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Restrict container images to trusted registries"
+                    },
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0125",
+                        "description": "Ensure that all containers use images only from trusted registry domains.",
+                        "messages": [
+                            "Container internal-api in replicaset internal-proxy-deployment-d9df78685 (namespace: goat-secure) uses an image from an untrusted registry."
+                        ],
+                        "remediation": "Use images from trusted registries.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Restrict container images to trusted registries"
+                    },
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0013",
+                        "description": "It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.",
+                        "messages": [
+                            "Container 'info-app' of ReplicaSet 'internal-proxy-deployment-d9df78685' should specify an image tag"
+                        ],
+                        "remediation": "Use a specific container image tag that is not 'latest'.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Image tag \":latest\" used"
+                    },
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0013",
+                        "description": "It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.",
+                        "messages": [
+                            "Container 'internal-api' of ReplicaSet 'internal-proxy-deployment-d9df78685' should specify an image tag"
+                        ],
+                        "remediation": "Use a specific container image tag that is not 'latest'.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Image tag \":latest\" used"
+                    }
+                ],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 4
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "68598bd994",
+                    "trivy-operator.resource.kind": "ReplicaSet",
+                    "trivy-operator.resource.name": "kubernetes-goat-home-deployment-b9cd59b5",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "replicaset-kubernetes-goat-home-deployment-b9cd59b5",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "kubernetes-goat-home-deployment-b9cd59b5",
+                        "uid": "a40f0011-2b77-4e19-ad4f-466463cf75e8"
+                    }
+                ],
+                "resourceVersion": "23458",
+                "uid": "b99e72f8-c79e-4d03-8c59-4a8e81ded412"
+            },
+            "report": {
+                "checks": [
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0117",
+                        "description": "The ports which are lower than 1024 receive and transmit various sensitive and privileged data. Allowing containers to use them can bring serious implications.",
+                        "messages": [
+                            "replicaset kubernetes-goat-home-deployment-b9cd59b5 in goat-secure namespace should not set spec.template.spec.containers.ports.containerPort to less than 1024"
+                        ],
+                        "remediation": "Do not map the container ports to privileged host ports when starting a container.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Prevent binding to privileged ports"
+                    },
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0125",
+                        "description": "Ensure that all containers use images only from trusted registry domains.",
+                        "messages": [
+                            "Container kubernetes-goat-home in replicaset kubernetes-goat-home-deployment-b9cd59b5 (namespace: goat-secure) uses an image from an untrusted registry."
+                        ],
+                        "remediation": "Use images from trusted registries.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Restrict container images to trusted registries"
+                    },
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0013",
+                        "description": "It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.",
+                        "messages": [
+                            "Container 'kubernetes-goat-home' of ReplicaSet 'kubernetes-goat-home-deployment-b9cd59b5' should specify an image tag"
+                        ],
+                        "remediation": "Use a specific container image tag that is not 'latest'.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Image tag \":latest\" used"
+                    }
+                ],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 3
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "598588c55",
+                    "trivy-operator.resource.kind": "ReplicaSet",
+                    "trivy-operator.resource.name": "poor-registry-deployment-5d8b5c8ff4",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "replicaset-poor-registry-deployment-5d8b5c8ff4",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "poor-registry-deployment-5d8b5c8ff4",
+                        "uid": "f749901c-e7ba-40bb-af1c-6e272fa4694a"
+                    }
+                ],
+                "resourceVersion": "23465",
+                "uid": "8e02e1db-5f41-4e33-9193-e75cde70bef0"
+            },
+            "report": {
+                "checks": [
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0125",
+                        "description": "Ensure that all containers use images only from trusted registry domains.",
+                        "messages": [
+                            "Container poor-registry in replicaset poor-registry-deployment-5d8b5c8ff4 (namespace: goat-secure) uses an image from an untrusted registry."
+                        ],
+                        "remediation": "Use images from trusted registries.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Restrict container images to trusted registries"
+                    },
+                    {
+                        "category": "Kubernetes Security Check",
+                        "checkID": "AVD-KSV-0013",
+                        "description": "It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.",
+                        "messages": [
+                            "Container 'poor-registry' of ReplicaSet 'poor-registry-deployment-5d8b5c8ff4' should specify an image tag"
+                        ],
+                        "remediation": "Use a specific container image tag that is not 'latest'.",
+                        "severity": "MEDIUM",
+                        "success": false,
+                        "title": "Image tag \":latest\" used"
+                    }
+                ],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 2
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "d6fd955d",
+                    "trivy-operator.resource.kind": "Service",
+                    "trivy-operator.resource.name": "build-code-service",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "service-build-code-service",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "Service",
+                        "name": "build-code-service",
+                        "uid": "17a87046-ae70-473a-a496-a980798d5a21"
+                    }
+                ],
+                "resourceVersion": "23450",
+                "uid": "04b0d0e4-c511-4ecc-916c-706823573244"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "7bfbc98ccd",
+                    "trivy-operator.resource.kind": "Service",
+                    "trivy-operator.resource.name": "cache-store-service",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "service-cache-store-service",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "Service",
+                        "name": "cache-store-service",
+                        "uid": "7e7f86f0-bc27-4569-8f2c-8221a9441f72"
+                    }
+                ],
+                "resourceVersion": "23454",
+                "uid": "39b08f09-23d0-476e-9a02-7e8ee62c4ce2"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "78599767bd",
+                    "trivy-operator.resource.kind": "Service",
+                    "trivy-operator.resource.name": "hunger-check-service",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "service-hunger-check-service",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "Service",
+                        "name": "hunger-check-service",
+                        "uid": "78c3aabd-92f0-42b0-873c-d41c7685f317"
+                    }
+                ],
+                "resourceVersion": "23420",
+                "uid": "38adc4fe-0917-4a30-9080-698b11e4aeeb"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "7d8d6b5d99",
+                    "trivy-operator.resource.kind": "Service",
+                    "trivy-operator.resource.name": "internal-proxy-api-service",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "service-internal-proxy-api-service",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "Service",
+                        "name": "internal-proxy-api-service",
+                        "uid": "5816356e-f467-49b5-b988-bb841a265471"
+                    }
+                ],
+                "resourceVersion": "23425",
+                "uid": "075ea758-a048-4fb8-82cc-ac7debe15aa8"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "5d5c97bcd7",
+                    "trivy-operator.resource.kind": "Service",
+                    "trivy-operator.resource.name": "internal-proxy-info-app-service",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "service-internal-proxy-info-app-service",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "Service",
+                        "name": "internal-proxy-info-app-service",
+                        "uid": "efb9ef00-f8f4-4761-940f-f3414743a64f"
+                    }
+                ],
+                "resourceVersion": "23439",
+                "uid": "68f370c2-db79-4203-add0-3bd57a5dd79f"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "868b7988bb",
+                    "trivy-operator.resource.kind": "Service",
+                    "trivy-operator.resource.name": "kubernetes-goat-home-service",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "service-kubernetes-goat-home-service",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "Service",
+                        "name": "kubernetes-goat-home-service",
+                        "uid": "b9439fa1-2834-41b0-b180-12a06c05ec04"
+                    }
+                ],
+                "resourceVersion": "23442",
+                "uid": "32580d9b-ac49-4d20-a66a-d9b9184d4ae6"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        },
+        {
+            "apiVersion": "aquasecurity.github.io/v1alpha1",
+            "kind": "ConfigAuditReport",
+            "metadata": {
+                "annotations": {
+                    "trivy-operator.aquasecurity.github.io/report-ttl": "24h0m0s"
+                },
+                "creationTimestamp": "2026-11-30T13:46:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "trivy-operator",
+                    "plugin-config-hash": "9f85fb657",
+                    "resource-spec-hash": "64fbfd97cb",
+                    "trivy-operator.resource.kind": "Service",
+                    "trivy-operator.resource.name": "poor-registry-service",
+                    "trivy-operator.resource.namespace": "goat-secure"
+                },
+                "name": "service-poor-registry-service",
+                "namespace": "goat-secure",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "blockOwnerDeletion": false,
+                        "controller": true,
+                        "kind": "Service",
+                        "name": "poor-registry-service",
+                        "uid": "d6de646b-2ac8-4272-b3aa-731632ceab64"
+                    }
+                ],
+                "resourceVersion": "23447",
+                "uid": "bb2f91ef-c549-4c2f-9032-293f734a5149"
+            },
+            "report": {
+                "checks": [],
+                "scanner": {
+                    "name": "Trivy",
+                    "vendor": "Aqua Security",
+                    "version": "0.36.1"
+                },
+                "summary": {
+                    "criticalCount": 0,
+                    "highCount": 0,
+                    "lowCount": 0,
+                    "mediumCount": 0
+                },
+                "updateTimestamp": "2026-11-30T13:46:34Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
