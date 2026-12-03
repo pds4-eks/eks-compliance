@@ -1,0 +1,201 @@
+name: compliance-scan
+
+# Lancement MANUEL uniquement : crée un vrai cluster EKS (~0,35 $/h),
+# déploie via le portail, audite, puis détruit dans tous les cas.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmer:
+        description: "Tape CREER pour confirmer la création d'un cluster payant"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write # OIDC vers AWS
+
+# Un seul cluster, un seul state : jamais deux exécutions en même temps.
+concurrency:
+  group: eks-cluster
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-north-1
+  TF_VERSION: "1.17.2"
+  KUBESCAPE_VERSION: v4.0.21
+  TF_IN_AUTOMATION: "true"
+  TF_VAR_region: eu-north-1
+  TF_VAR_cluster_version: "1.35"
+  TF_VAR_enable_nat_gateway: "true"
+
+jobs:
+  cluster-et-audit:
+    if: inputs.confirmer == 'CREER'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    outputs:
+      owned: ${{ steps.precheck.outputs.owned }}
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Fichier backend (bucket lu dans une variable du dépôt)
+        run: |
+          cat > backend.hcl <<EOF
+          bucket = "${{ vars.TF_STATE_BUCKET }}"
+          region = "${{ env.AWS_REGION }}"
+          EOF
+
+      - name: Autoriser l'IP du runner sur l'API EKS
+        run: |
+          IP=$(curl -fsS https://ifconfig.me)
+          echo "$IP" | grep -Eq '^[0-9]{1,3}(\.[0-9]{1,3}){3}$'
+          echo "::add-mask::$IP"
+          echo "TF_VAR_admin_cidrs=[\"${IP}/32\"]" >> "$GITHUB_ENV"
+
+      - name: Init
+        run: terraform init -reconfigure -input=false -backend-config=backend.hcl
+
+      - name: Refuser de démarrer si un cluster existe déjà
+        id: precheck
+        run: |
+          N=$(terraform state list | wc -l)
+          if [ "$N" -ne 0 ]; then
+            echo "Le state contient déjà $N éléments : quelqu'un a un cluster. Arrêt, rien n'est détruit."
+            exit 1
+          fi
+          echo "owned=true" >> "$GITHUB_OUTPUT"
+
+      - name: Plan (aucune destruction acceptée)
+        run: |
+          terraform plan -no-color -input=false -out=tfplan | tee plan.txt
+          grep -Eq '^Plan: [0-9]+ to add, 0 to change, 0 to destroy\.' plan.txt
+
+      - name: Apply
+        run: terraform apply -input=false tfplan
+
+      - name: Connexion kubectl
+        run: |
+          aws eks update-kubeconfig --name pds-eks --region "$AWS_REGION" --alias pds-eks
+          kubectl config current-context
+          kubectl wait --for=condition=Ready nodes --all --timeout=300s
+          kubectl get pods -A
+
+      - name: Installer PyYAML et Kubescape (version épinglée)
+        working-directory: .
+        run: |
+          python3 -m pip install pyyaml
+          curl -fsSL https://raw.githubusercontent.com/kubescape/kubescape/master/install.sh -o install-kubescape.sh
+          RELEASE="${KUBESCAPE_VERSION}" bash install-kubescape.sh
+          echo "$HOME/.kubescape/bin" >> "$GITHUB_PATH"
+          "$HOME/.kubescape/bin/kubescape" version | grep -q "${KUBESCAPE_VERSION#v}"
+
+      - name: Portail (déploiement des workloads approuvés)
+        working-directory: .
+        run: |
+          kubectl config current-context | grep -qx pds-eks
+          kubectl apply -f k8s/namespaces/goat-secure.yaml
+          python3 scripts/gate.py --offline
+          python3 scripts/gate.py --apply
+          python3 scripts/check_expected.py
+          kubectl get pods,svc,networkpolicy -n goat-secure
+
+      - name: Audits Kubescape (NSA et CIS EKS)
+        working-directory: .
+        run: |
+          mkdir -p reports-ci
+          kubescape scan framework nsa --include-namespaces goat-secure \
+            --format json --format-version v2 --output reports-ci/nsa.json
+          kubescape scan framework cis-eks-t1.8.0 \
+            --format json --format-version v2 --output reports-ci/cis-eks.json
+          {
+            echo "### Scores"
+            echo "- NSA (goat-secure) : $(jq '.summaryDetails.complianceScore' reports-ci/nsa.json)"
+            echo "- CIS EKS : $(jq '.summaryDetails.complianceScore' reports-ci/cis-eks.json)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: kube-bench
+        working-directory: .
+        run: |
+          JOB=$(kubectl apply -f k8s/kube-bench/job-eks.yaml -o name | grep -i '^job' | head -1)
+          kubectl wait --for=condition=complete "$JOB" -n default --timeout=300s
+          kubectl logs "$JOB" -n default > reports-ci/kube-bench.txt
+          grep -c '\[FAIL\]' reports-ci/kube-bench.txt || true
+          kubectl delete -f k8s/kube-bench/job-eks.yaml
+
+      - name: Masquer l'ID du compte dans les rapports
+        if: always()
+        working-directory: .
+        run: |
+          [ -d reports-ci ] || exit 0
+          ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+          echo "::add-mask::$ACCOUNT"
+          find reports-ci -type f -exec sed -i "s/${ACCOUNT}/<ID-COMPTE>/g" {} +
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapports-compliance
+          path: reports-ci/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Tourne même si le job précédent échoue, est annulé ou dépasse son délai.
+  # Ne détruit que si CE run a vérifié que le state était vide avant de créer.
+  destroy:
+    needs: cluster-et-audit
+    if: always() && needs.cluster-et-audit.outputs.owned == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Fichier backend
+        run: |
+          cat > backend.hcl <<EOF
+          bucket = "${{ vars.TF_STATE_BUCKET }}"
+          region = "${{ env.AWS_REGION }}"
+          EOF
+
+      - name: Destroy (deux tentatives)
+        env:
+          TF_VAR_admin_cidrs: '["203.0.113.1/32"]'
+        run: |
+          terraform init -reconfigure -input=false -backend-config=backend.hcl
+          terraform destroy -auto-approve -input=false || { sleep 60; terraform destroy -auto-approve -input=false; }
+
+      - name: Vérifier qu'il ne reste rien
+        run: |
+          [ "$(terraform state list | wc -l)" -eq 0 ]
+          [ "$(aws eks list-clusters --query 'length(clusters)' --output text)" = "0" ]
+          [ "$(aws ec2 describe-nat-gateways --filter Name=state,Values=available,pending --query 'length(NatGateways)' --output text)" = "0" ]
+          [ "$(aws ec2 describe-addresses --query 'length(Addresses)' --output text)" = "0" ]

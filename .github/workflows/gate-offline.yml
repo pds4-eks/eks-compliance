@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: gate-offline-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   KUBESCAPE_VERSION: v4.0.21
 
@@ -35,7 +39,6 @@ jobs:
 
       - name: Vérifier la version de Kubescape
         run: |
-          export PATH="$HOME/.kubescape/bin:$PATH"
           kubescape version
           kubescape version | grep -q "${KUBESCAPE_VERSION#v}"
 
