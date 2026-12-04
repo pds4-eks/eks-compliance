@@ -2,9 +2,6 @@ name: terraform-check
 
 on:
   pull_request:
-    paths:
-      - "terraform/**"
-      - ".github/workflows/terraform-check.yml"
 
 permissions:
   contents: read
@@ -29,6 +26,8 @@ jobs:
         working-directory: terraform
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: hashicorp/setup-terraform@v3
         with:
@@ -49,6 +48,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Installer Trivy (version épinglée, somme de contrôle vérifiée)
         run: |

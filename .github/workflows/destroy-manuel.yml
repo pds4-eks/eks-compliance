@@ -32,6 +32,8 @@ jobs:
         working-directory: terraform
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: hashicorp/setup-terraform@v3
         with:
