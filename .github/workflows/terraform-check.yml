@@ -16,9 +16,9 @@ concurrency:
 env:
   TF_VERSION: "1.17.2"
   TRIVY_VERSION: "0.76.2"
-  # "0" = le scan Trivy informe sans bloquer. Passer à "1" une fois
+  # "1" = bloque sur toute nouvelle alerte HIGH/CRITICAL non listée dans .trivyignore.yaml. Passer à "1" une fois
   # les exceptions notées dans notes/decisions.md.
-  TRIVY_EXIT_CODE: "0"
+  TRIVY_EXIT_CODE: "1"
 
 jobs:
   terraform:
@@ -63,5 +63,11 @@ jobs:
 
       - name: Trivy config sur terraform/ (HIGH et CRITICAL)
         run: |
-          trivy config --severity HIGH,CRITICAL --exit-code "${TRIVY_EXIT_CODE}" terraform/ | tee trivy-config.txt
+          set -o pipefail
+          trivy config --severity HIGH,CRITICAL --ignorefile .trivyignore.yaml --exit-code "${TRIVY_EXIT_CODE}" terraform/ | tee trivy-config.txt
+
+      - name: Résumé Trivy dans la page du run
+        if: always()
+        run: |
+          [ -f trivy-config.txt ] || exit 0
           { echo '### trivy config'; echo '```'; cat trivy-config.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
