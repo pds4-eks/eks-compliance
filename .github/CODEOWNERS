@@ -1,0 +1,6 @@
+# Une PR qui touche ces chemins demande la review d'un des propriétaires.
+/.github/            @OmarBenTiba @ADEMABESSI @Yasminebenhamada
+/scripts/            @OmarBenTiba @ADEMABESSI
+/terraform/          @OmarBenTiba @ADEMABESSI
+/.trivyignore.yaml   @OmarBenTiba @ADEMABESSI
+/notes/decisions.md  @OmarBenTiba @ADEMABESSI
