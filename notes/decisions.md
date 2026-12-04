@@ -42,3 +42,11 @@
 
 - **Reason:** Safely study Kubernetes vulnerabilities without exposing EKS to intentionally vulnerable workloads.
 
+
+## Exceptions Trivy (terraform-check)
+
+Le scan `trivy config` de la CI ignore trois alertes, listées dans `.trivyignore.yaml` avec une date d'expiration. À revoir avant le 2027-03-01.
+
+- AWS-0132 (HIGH), `bootstrap/main.tf` : le bucket d'état n'utilise pas de clé KMS gérée par le client. Il existe déjà et porte le state partagé, donc il n'est pas modifié.
+- AWS-0040 (CRITICAL), module EKS : l'API est publique, mais limitée à `admin_cidrs` en `/32`. Trivy ne voit pas la variable. L'endpoint privé (bastion ou VPN) reste une amélioration à étudier.
+- AWS-0104 (CRITICAL), module EKS, règle `egress_all` des nœuds : sortie vers `0.0.0.0/0` nécessaire pour tirer les images par le NAT gateway.
