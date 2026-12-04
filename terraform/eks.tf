@@ -53,9 +53,9 @@ module "eks" {
   # --- Les noeuds ------------------------------------------------------------------------
   eks_managed_node_groups = {
     default = {
-      ami_type       = "AL2023_x86_64_STANDARD"  # système récent, architecture x86 (les images de Goat)
-      instance_types = ["c7i-flex.large"] # seul type autorisé par l offre gratuite et assez grand pour les pods
-      capacity_type  = "ON_DEMAND"               # à la demande : le Spot ne démarrait pas sur ce compte
+      ami_type       = "AL2023_x86_64_STANDARD" # système récent, architecture x86 (les images de Goat)
+      instance_types = ["c7i-flex.large"]       # seul type autorisé par l offre gratuite et assez grand pour les pods
+      capacity_type  = "ON_DEMAND"              # à la demande : le Spot ne démarrait pas sur ce compte
       min_size       = 2
       max_size       = 2
       desired_size   = 2
