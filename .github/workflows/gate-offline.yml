@@ -2,10 +2,6 @@ name: gate-offline
 
 on:
   pull_request:
-    paths:
-      - "k8s/**"
-      - "scripts/**"
-      - ".github/workflows/gate-offline.yml"
 
 permissions:
   contents: read
