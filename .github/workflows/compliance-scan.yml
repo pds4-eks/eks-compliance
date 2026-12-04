@@ -41,10 +41,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: ${{ env.TF_VERSION }}
@@ -100,7 +96,7 @@ jobs:
       - name: Installer PyYAML et Kubescape (version épinglée)
         working-directory: .
         run: |
-          python3 -m pip install pyyaml
+          python3 -c "import yaml" 2>/dev/null || sudo apt-get install -y python3-yaml
           curl -fsSL https://raw.githubusercontent.com/kubescape/kubescape/master/install.sh -o install-kubescape.sh
           RELEASE="${KUBESCAPE_VERSION}" bash install-kubescape.sh
           echo "$HOME/.kubescape/bin" >> "$GITHUB_PATH"
