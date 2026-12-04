@@ -1,0 +1,50 @@
+name: gate-offline
+
+on:
+  pull_request:
+    paths:
+      - "k8s/**"
+      - "scripts/**"
+      - ".github/workflows/gate-offline.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-offline-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  KUBESCAPE_VERSION: v4.0.21
+
+jobs:
+  portail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer PyYAML
+        run: python3 -c "import yaml" 2>/dev/null || sudo apt-get install -y python3-yaml
+
+      - name: Installer Kubescape (version épinglée)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/kubescape/kubescape/master/install.sh -o install-kubescape.sh
+          RELEASE="${KUBESCAPE_VERSION}" bash install-kubescape.sh
+          echo "$HOME/.kubescape/bin" >> "$GITHUB_PATH"
+
+      - name: Vérifier la version de Kubescape
+        run: |
+          kubescape version
+          kubescape version | grep -q "${KUBESCAPE_VERSION#v}"
+
+      - name: Porte 1 sur tous les workloads (sans cluster)
+        run: python3 scripts/gate.py --offline
+
+      - name: Vérifier les décisions attendues
+        run: python3 scripts/check_expected.py
+
+      - name: Afficher le résultat dans la page du run
+        if: always()
+        run: |
+          if [ -f reports/gate.md ]; then cat reports/gate.md >> "$GITHUB_STEP_SUMMARY"; fi

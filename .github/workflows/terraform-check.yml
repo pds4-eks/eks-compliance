@@ -1,0 +1,73 @@
+name: terraform-check
+
+on:
+  pull_request:
+    paths:
+      - "terraform/**"
+      - ".github/workflows/terraform-check.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TF_VERSION: "1.17.2"
+  TRIVY_VERSION: "0.76.2"
+  # "1" = bloque sur toute nouvelle alerte HIGH/CRITICAL non listée dans .trivyignore.yaml. Passer à "1" une fois
+  # les exceptions notées dans notes/decisions.md.
+  TRIVY_EXIT_CODE: "1"
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - name: Format (fmt -check)
+        run: terraform fmt -check -recursive -diff
+
+      - name: Init sans backend (aucun accès AWS, aucun state)
+        run: terraform init -backend=false -input=false
+
+      - name: Validate
+        run: terraform validate
+
+  trivy-config:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Trivy (version épinglée, somme de contrôle vérifiée)
+        run: |
+          V="${TRIVY_VERSION}"
+          BASE="https://github.com/aquasecurity/trivy/releases/download/v${V}"
+          curl -fsSLO "${BASE}/trivy_${V}_Linux-64bit.tar.gz"
+          curl -fsSLO "${BASE}/trivy_${V}_checksums.txt"
+          grep " trivy_${V}_Linux-64bit.tar.gz$" "trivy_${V}_checksums.txt" | sha256sum -c -
+          tar -xzf "trivy_${V}_Linux-64bit.tar.gz" trivy
+          sudo mv trivy /usr/local/bin/trivy
+          trivy --version | grep -q "${V}"
+
+      - name: Trivy config sur terraform/ (HIGH et CRITICAL)
+        run: |
+          set -o pipefail
+          trivy config --severity HIGH,CRITICAL --ignorefile .trivyignore.yaml --exit-code "${TRIVY_EXIT_CODE}" terraform/ | tee trivy-config.txt
+
+      - name: Résumé Trivy dans la page du run
+        if: always()
+        run: |
+          [ -f trivy-config.txt ] || exit 0
+          { echo '### trivy config'; echo '```'; cat trivy-config.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

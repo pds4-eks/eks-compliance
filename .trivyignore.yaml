@@ -1,0 +1,18 @@
+# Exceptions Trivy acceptées. Chaque entrée expire : on la revoit avant.
+# Les chemins sont relatifs au dossier scanné (terraform/).
+misconfigurations:
+  - id: AWS-0132
+    paths:
+      - "bootstrap/main.tf"
+    statement: "Bucket d'état Terraform déjà créé et partagé ; chiffrement par défaut actif, clé KMS gérée par le client non retenue."
+    expired_at: 2027-03-01
+  - id: AWS-0040
+    paths:
+      - "terraform-aws-modules/eks/aws/main.tf"
+    statement: "Endpoint public volontaire, limité à l'IP de l'administrateur (admin_cidrs en /32). Endpoint privé à étudier (bastion ou VPN)."
+    expired_at: 2027-03-01
+  - id: AWS-0104
+    paths:
+      - "terraform-aws-modules/eks/aws/node_groups.tf"
+    statement: "Sortie des nœuds vers Internet nécessaire pour tirer les images, par le NAT gateway."
+    expired_at: 2027-03-01

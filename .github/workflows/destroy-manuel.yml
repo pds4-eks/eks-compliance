@@ -1,0 +1,67 @@
+name: destroy-manuel
+
+# Secours : détruit le cluster du state partagé (si un run a été tué,
+# ou si un cluster a été oublié). Lancement manuel uniquement.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmer:
+        description: "Tape DETRUIRE pour confirmer la destruction du cluster pds-eks"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: eks-cluster
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-north-1
+  TF_VERSION: "1.17.2"
+
+jobs:
+  destroy:
+    if: inputs.confirmer == 'DETRUIRE'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Fichier backend
+        run: |
+          cat > backend.hcl <<EOF
+          bucket = "${{ vars.TF_STATE_BUCKET }}"
+          region = "${{ env.AWS_REGION }}"
+          EOF
+
+      - name: Destroy
+        env:
+          TF_VAR_region: eu-north-1
+          TF_VAR_cluster_version: "1.35"
+          TF_VAR_enable_nat_gateway: "true"
+          TF_VAR_admin_cidrs: '["203.0.113.1/32"]'
+        run: |
+          terraform init -reconfigure -input=false -backend-config=backend.hcl
+          terraform destroy -auto-approve -input=false || { sleep 60; terraform destroy -auto-approve -input=false; }
+
+      - name: Vérifier qu'il ne reste rien
+        run: |
+          [ "$(terraform state list | wc -l)" -eq 0 ]
+          [ "$(aws eks list-clusters --query 'length(clusters)' --output text)" = "0" ]
+          [ "$(aws ec2 describe-nat-gateways --filter Name=state,Values=available,pending --query 'length(NatGateways)' --output text)" = "0" ]
