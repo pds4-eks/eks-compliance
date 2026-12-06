@@ -1,0 +1,23 @@
+name: test-oidc
+
+# Ne crée rien : vérifie seulement que GitHub obtient des identifiants AWS
+# temporaires par OIDC (guide, section 11.3). À valider avant compliance-scan.
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write # nécessaire pour demander le jeton OIDC à GitHub
+  contents: read
+
+jobs:
+  verifier-aws:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Qui suis-je pour AWS ?
+        run: aws sts get-caller-identity --query Arn --output text
