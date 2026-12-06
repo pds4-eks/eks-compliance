@@ -220,6 +220,20 @@ data "aws_iam_policy_document" "ci" {
   }
 
   statement {
+    sid = "Ec2Instances"
+    actions = [
+      "ec2:RunInstances",
+      "ec2:AssociateAddress", "ec2:DisassociateAddress",
+    ]
+    resources = ["*"]
+    condition {
+      test     = "StringEquals"
+      variable = "aws:RequestedRegion"
+      values   = [var.region]
+    }
+  }
+
+  statement {
     sid       = "EtatListe"
     actions   = ["s3:ListBucket"]
     resources = ["arn:${local.part}:s3:::${var.state_bucket}"]
