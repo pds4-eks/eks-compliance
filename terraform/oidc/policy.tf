@@ -236,6 +236,15 @@ data "aws_iam_policy_document" "ci_iam" {
   }
 
   statement {
+    sid     = "IamRolesLiesEks"
+    actions = ["iam:GetRole"]
+    resources = [
+      "${local.iam}:role/aws-service-role/eks.amazonaws.com/AWSServiceRoleForAmazonEKS",
+      "${local.iam}:role/aws-service-role/eks-nodegroup.amazonaws.com/AWSServiceRoleForAmazonEKSNodegroup",
+    ]
+  }
+
+  statement {
     sid       = "EtatListe"
     actions   = ["s3:ListBucket"]
     resources = ["arn:${local.part}:s3:::${var.state_bucket}"]
