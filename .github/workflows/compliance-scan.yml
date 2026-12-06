@@ -1,7 +1,10 @@
 name: compliance-scan
 
-# Lancement MANUEL uniquement : crée un vrai cluster EKS (~0,35 $/h),
-# déploie via le portail, audite, puis détruit dans tous les cas.
+# Lancement MANUEL : crée un vrai cluster EKS (~0,35 $/h), déploie par le portail,
+# scanne, génère le rapport, ouvre une issue sous le seuil, puis détruit dans tous les cas.
+# Le cron du guide (lundi) ne s'ajoute qu'après un cycle manuel réussi :
+#   schedule:
+#     - cron: "0 6 * * 1"   # UTC
 on:
   workflow_dispatch:
     inputs:
@@ -9,10 +12,16 @@ on:
         description: "Tape CREER pour confirmer la création d'un cluster payant"
         required: true
         type: string
+      publier:
+        description: "Publier le rapport sur GitHub Pages (Pages doit être activé)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   id-token: write # OIDC vers AWS
+  issues: write # issue si le score passe sous le seuil
 
 # Un seul cluster, un seul state : jamais deux exécutions en même temps.
 concurrency:
@@ -23,6 +32,7 @@ env:
   AWS_REGION: eu-north-1
   TF_VERSION: "1.17.2"
   KUBESCAPE_VERSION: v4.0.21
+  THRESHOLD: ${{ vars.SEUIL_SCORE || '85' }}
   TF_IN_AUTOMATION: "true"
   TF_VAR_region: eu-north-1
   TF_VAR_cluster_version: "1.35"
@@ -114,45 +124,70 @@ jobs:
           python3 scripts/check_expected.py
           kubectl get pods,svc,networkpolicy -n goat-secure
 
-      - name: Audits Kubescape (NSA et CIS EKS)
+      - name: Lancer les scans
+        working-directory: .
+        run: bash scripts/run-scans.sh
+
+      - name: Générer le rapport
         working-directory: .
         run: |
-          mkdir -p reports-ci
-          kubescape scan framework nsa --include-namespaces goat-secure \
-            --format json --format-version v2 --output reports-ci/nsa.json
-          kubescape scan framework cis-eks-t1.8.0 \
-            --format json --format-version v2 --output reports-ci/cis-eks.json
-          {
-            echo "### Scores"
-            echo "- NSA (goat-secure) : $(jq '.summaryDetails.complianceScore' reports-ci/nsa.json)"
-            echo "- CIS EKS : $(jq '.summaryDetails.complianceScore' reports-ci/cis-eks.json)"
-          } >> "$GITHUB_STEP_SUMMARY"
+          [ -f reports/gate.json ] || echo "reports/gate.json absent : tableau du portail omis"
+          python3 scripts/report.py
 
-      - name: kube-bench
-        working-directory: .
-        run: |
-          JOB=$(kubectl apply -f k8s/kube-bench/job-eks.yaml -o name | grep -i '^job' | head -1)
-          kubectl wait --for=condition=complete "$JOB" -n default --timeout=300s
-          kubectl logs "$JOB" -n default > reports-ci/kube-bench.txt
-          grep -c '\[FAIL\]' reports-ci/kube-bench.txt || true
-          kubectl delete -f k8s/kube-bench/job-eks.yaml
-
-      - name: Masquer l'ID du compte dans les rapports
+      - name: Masquer l'ID du compte AWS
         if: always()
         working-directory: .
         run: |
-          [ -d reports-ci ] || exit 0
           ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
           echo "::add-mask::$ACCOUNT"
-          find reports-ci -type f -exec sed -i "s/${ACCOUNT}/<ID-COMPTE>/g" {} +
+          for d in reports docs; do
+            [ -d "$d" ] && find "$d" -type f -exec sed -i "s/${ACCOUNT}/<ID-COMPTE>/g" {} + || true
+          done
+
+      - name: Ouvrir une issue si le score est sous le seuil
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          THRESHOLD: ${{ vars.SEUIL_SCORE || '85' }}
+        run: python3 scripts/check_threshold.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rapport
+          path: docs
+          if-no-files-found: ignore
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rapports-compliance
-          path: reports-ci/
-          retention-days: 7
+          name: resultats-bruts
+          path: reports
+          retention-days: 14
           if-no-files-found: ignore
+
+  publier:
+    needs: cluster-et-audit
+    if: inputs.publier && needs.cluster-et-audit.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rapport
+          path: docs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
 
   # Tourne même si le job précédent échoue, est annulé ou dépasse son délai.
   # Ne détruit que si CE run a vérifié que le state était vide avant de créer.
