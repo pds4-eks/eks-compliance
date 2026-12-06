@@ -46,3 +46,17 @@ jobs:
         if: always()
         run: |
           if [ -f reports/gate.md ]; then cat reports/gate.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+  manifestes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Valider les schémas Kubernetes (kubeconform)
+        run: |
+          find k8s -type f \( -name '*.yaml' -o -name '*.yml' \) \
+            -not -path '*/goat/original/*' -print0 \
+            | xargs -0 go run github.com/yannh/kubeconform/cmd/kubeconform@v0.6.7 -strict -summary
