@@ -31,6 +31,8 @@ def score_of(data):
 
 
 def trivy_counts(data):
+    if not data or not data.get("items"):
+        return None, None  # Trivy Operator absent : rien n'a été mesuré
     crit = high = 0
     for item in (data or {}).get("items", []):
         s = item.get("report", {}).get("summary", {})
@@ -73,7 +75,8 @@ def update_history(today, score, crit, high):
     if path.exists():
         with path.open(encoding="utf-8", newline="") as f:
             rows = [r for r in csv.reader(f) if r and r[0] != "date" and r[0] != today]
-    rows.append([today, round(score, 1), crit, high])
+    rows.append([today, round(score, 1),
+                 "" if crit is None else crit, "" if high is None else high])
     with path.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["date", "score", "cve_critiques", "cve_hautes"])
@@ -105,6 +108,8 @@ def main():
     rows = update_history(today, score, crit, high)
 
     cis_txt = f"{cis:.1f} %" if cis is not None else "non mesuré"
+    crit_txt = "non mesuré" if crit is None else str(crit)
+    high_txt = "non mesuré" if high is None else str(high)
     bench_txt = (f"{bench['PASS']} réussis, {bench['FAIL']} échecs, {bench['WARN']} avertissements"
                  if bench else "non disponible")
     status = "au-dessus du seuil" if score >= THRESHOLD else "SOUS LE SEUIL"
@@ -118,7 +123,7 @@ table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #888;padding
 <p>Date : {today}. Outil : Kubescape {html.escape(KUBESCAPE_VERSION)}.</p>
 <p>Score NSA (goat-secure) : <b>{score:.1f} %</b> ({status}, seuil {THRESHOLD:g} %).</p>
 <p>Score CIS EKS (cluster entier) : {cis_txt}.</p>
-<p>CVE des images : {crit} critiques, {high} hautes.</p>
+<p>CVE des images : {crit_txt} critiques, {high_txt} hautes.</p>
 <p>kube-bench : {bench_txt}.</p>
 {gate_table()}
 <h2>Évolution</h2>
@@ -134,7 +139,7 @@ table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #888;padding
                    f"{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ['GITHUB_RUN_ID']}")
     summary = (f"Score NSA (goat-secure) : {score:.1f} % pour un seuil de {THRESHOLD:g} %.\n\n"
                f"- Date : {today}\n- Score CIS EKS : {cis_txt}\n"
-               f"- CVE critiques : {crit}, hautes : {high}\n- kube-bench : {bench_txt}\n"
+               f"- CVE critiques : {crit_txt}, hautes : {high_txt}\n- kube-bench : {bench_txt}\n"
                + (f"- Exécution : {run_url}\n" if run_url else ""))
     (REPORTS / "summary.md").write_text(summary, encoding="utf-8")
     print(f"Rapport écrit : docs/index.html (score {score:.1f} %)")
