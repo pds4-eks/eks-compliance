@@ -21,3 +21,22 @@ Erreurs rencontrées pendant la mise en place de la CI, et ce qui les a réglée
 ## 2026-12-04 — PR #12, #13 et #14 fusionnées sans review
 - Cause : le ruleset de `main` est désactivé et ne contenait que deux règles.
 - Solution : activer le ruleset du guide (1 review, contrôles obligatoires). À valider avec l'équipe.
+
+## 2026-12-06 — `test-oidc` : `Not authorized to perform sts:AssumeRoleWithWebIdentity`
+- Cause : le dépôt utilise un `sub` OIDC immuable (`use_immutable_subject: true`). GitHub envoie `repo:<organisation>@<id>/<dépôt>@<id>:ref:refs/heads/main`, et non le format par nom utilisé dans la condition du rôle.
+- Détection : `gh api repos/pds4-eks/eks-compliance/actions/oidc/customization/sub` donne le préfixe. CloudTrail ne montre que `AccessDenied`, sans le `sub`.
+- Solution : variable `github_sub_prefix` dans `terraform/oidc` (PR #24). La condition reste limitée à la branche `main` de ce dépôt.
+
+## 2026-12-06 — `apply` de `terraform/oidc` : `LimitExceeded: Cannot exceed quota for PolicySize: 6144`
+- Cause : l'ajout du statement `Ec2Instances` a fait dépasser la limite de 6144 caractères d'une politique IAM gérée.
+- Solution : répartir les mêmes droits en deux politiques (3478 et 2740 caractères), attachées au même rôle (PR #26). Vérifier la taille avant de pousser : `terraform show -json tfplan | jq` sur `change.after.policy`.
+
+## 2026-12-06 — `compliance-scan` : `CreateNodegroup` refusé (« not authorized to launch instances with this launch template »)
+- Cause : EKS lance les instances avec les droits de l'appelant, et `ec2:RunInstances` manquait dans la politique du rôle de la CI. CloudTrail a aussi relevé `ec2:DisassociateAddress`.
+- Détection : `aws sts decode-authorization-message` sur le message du journal (action `RunInstances`, `explicitDeny: false`), puis lecture de tous les refus dans CloudTrail.
+- Solution : statement `Ec2Instances` limité à `eu-north-1` (PR #25).
+
+## 2026-12-06 — `compliance-scan` : `Failed to validate if SLR: AWSServiceRoleForAmazonEKSNodegroup already exists due to missing permissions for 'iam:GetRole'`
+- Cause : le statement `IamRoles` ne couvrait que les rôles `pds-eks-cluster-*` et `default-eks-node-group-*`, pas les rôles liés au service EKS.
+- Solution : statement `IamRolesLiesEks`, limité aux deux rôles liés `AWSServiceRoleForAmazonEKS` et `AWSServiceRoleForAmazonEKSNodegroup` (PR #27).
+- Méthode : la politique n'avait jamais été testée sur AWS. Chaque refus coûte un cycle d'environ 18 minutes. Après un échec, vérifier d'abord que tout est détruit (state, clusters, NAT, IP élastiques, volumes, journaux), puis décoder le message et lire CloudTrail avant de corriger.
