@@ -141,6 +141,22 @@ data "aws_iam_policy_document" "ci" {
   }
 
   statement {
+    sid = "Ec2Instances"
+    actions = [
+      "ec2:RunInstances",
+      "ec2:AssociateAddress", "ec2:DisassociateAddress",
+    ]
+    resources = ["*"]
+    condition {
+      test     = "StringEquals"
+      variable = "aws:RequestedRegion"
+      values   = [var.region]
+    }
+  }
+}
+
+data "aws_iam_policy_document" "ci_iam" {
+  statement {
     sid = "IamRoles"
     actions = [
       "iam:CreateRole", "iam:DeleteRole", "iam:GetRole", "iam:TagRole", "iam:UntagRole",
@@ -220,20 +236,6 @@ data "aws_iam_policy_document" "ci" {
   }
 
   statement {
-    sid = "Ec2Instances"
-    actions = [
-      "ec2:RunInstances",
-      "ec2:AssociateAddress", "ec2:DisassociateAddress",
-    ]
-    resources = ["*"]
-    condition {
-      test     = "StringEquals"
-      variable = "aws:RequestedRegion"
-      values   = [var.region]
-    }
-  }
-
-  statement {
     sid       = "EtatListe"
     actions   = ["s3:ListBucket"]
     resources = ["arn:${local.part}:s3:::${var.state_bucket}"]
@@ -260,4 +262,15 @@ resource "aws_iam_policy" "ci" {
 resource "aws_iam_role_policy_attachment" "ci_limitee" {
   role       = aws_iam_role.ci.name
   policy_arn = aws_iam_policy.ci.arn
+}
+
+resource "aws_iam_policy" "ci_iam" {
+  name        = "pds-github-actions-iam"
+  description = "Droits de la CI : IAM limité par nom et état Terraform"
+  policy      = data.aws_iam_policy_document.ci_iam.json
+}
+
+resource "aws_iam_role_policy_attachment" "ci_iam" {
+  role       = aws_iam_role.ci.name
+  policy_arn = aws_iam_policy.ci_iam.arn
 }
