@@ -1,0 +1,10 @@
+# Qui relit quoi. Quand plusieurs lignes correspondent, la dernière l'emporte :
+# règles générales d'abord, règles précises ensuite.
+/terraform/          @OmarBenTiba @ADEMABESSI
+/k8s/                @OmarBenTiba @ADEMABESSI
+/scripts/            @OmarBenTiba @ADEMABESSI
+/audits/             @OmarBenTiba @ADEMABESSI
+/docs/               @OmarBenTiba @ADEMABESSI
+/.github/            @Yasminebenhamada @OmarBenTiba @ADEMABESSI
+/.trivyignore.yaml   @OmarBenTiba @ADEMABESSI
+/notes/decisions.md  @OmarBenTiba @ADEMABESSI
