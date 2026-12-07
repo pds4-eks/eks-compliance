@@ -2,10 +2,11 @@ name: compliance-scan
 
 # Lancement MANUEL : crée un vrai cluster EKS (~0,35 $/h), déploie par le portail,
 # scanne, génère le rapport, ouvre une issue sous le seuil, puis détruit dans tous les cas.
-# Le cron du guide (lundi) ne s'ajoute qu'après un cycle manuel réussi :
-#   schedule:
-#     - cron: "0 6 * * 1"   # UTC
+# Cron : lundi 6 h UTC (7 h à Tunis). Sans confirmation humaine : les garde-fous
+# (state vide exigé, plan sans destruction, destroy garanti) font foi.
 on:
+  schedule:
+    - cron: "0 6 * * 1"
   workflow_dispatch:
     inputs:
       confirmer:
@@ -40,7 +41,7 @@ env:
 
 jobs:
   cluster-et-audit:
-    if: inputs.confirmer == 'CREER'
+    if: github.event_name == 'schedule' || inputs.confirmer == 'CREER'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     outputs:
@@ -168,7 +169,7 @@ jobs:
 
   publier:
     needs: cluster-et-audit
-    if: inputs.publier && needs.cluster-et-audit.result == 'success'
+    if: (github.event_name == 'schedule' || inputs.publier) && needs.cluster-et-audit.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
