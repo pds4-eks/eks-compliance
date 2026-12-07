@@ -129,6 +129,19 @@ jobs:
         working-directory: .
         run: bash scripts/run-scans.sh
 
+      - name: Reprendre l'historique déjà publié
+        working-directory: .
+        run: |
+          mkdir -p docs
+          URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/history.csv"
+          if curl -fsS --max-time 20 "$URL" -o /tmp/history.csv \
+             && [ "$(head -1 /tmp/history.csv | tr -d '\r')" = "date,score,cve_critiques,cve_hautes" ]; then
+            cp /tmp/history.csv docs/history.csv
+            echo "Historique repris : $(( $(wc -l < docs/history.csv) - 1 )) ligne(s)"
+          else
+            echo "Pas d'historique publié exploitable : on repart de zéro"
+          fi
+
       - name: Générer le rapport
         working-directory: .
         run: |
