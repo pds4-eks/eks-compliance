@@ -182,7 +182,7 @@ jobs:
 
   publier:
     needs: cluster-et-audit
-    if: (github.event_name == 'schedule' || inputs.publier) && needs.cluster-et-audit.result == 'success'
+    if: github.event.repository.private == false && (github.event_name == 'schedule' || inputs.publier) && needs.cluster-et-audit.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
