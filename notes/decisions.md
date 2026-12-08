@@ -56,3 +56,11 @@ Le scan `trivy config` de la CI ignore trois alertes, listées dans `.trivyignor
 - Les ressources citées sont détruites (cluster du 29 novembre).
 - Décision proposée : accepter, ne pas réécrire l'historique (force-push, SHA changés, PR cassées, copies déjà en cache). À valider par Omar et Adem.
 - Règle : ne jamais committer d'ID de compte, d'ARN ni d'IP. Les sorties d'audit passent par un masquage avant commit.
+
+## Trivy Operator dans le cycle automatique (CVE des images)
+- Décision : `compliance-scan` installe Trivy Operator (chart `0.39.0`, épinglé) avec Helm, après le déploiement du portail et avant `run-scans.sh`. Le rapport affiche donc les CVE au lieu de « non mesuré ».
+- Hors du portail : l'opérateur est installé directement par le workflow, il ne passe pas par `gate.py`. Il crée des objets que le portail refuserait (CRD, RBAC). C'est voulu : le portail contrôle les workloads applicatifs, pas les outils d'audit.
+- Échec toléré : l'étape a `continue-on-error`. Si l'installation échoue, le rapport retombe sur « non mesuré » et le `destroy` n'est pas touché.
+- Mesure du 2026-12-08 : 49 critiques et 347 hautes. Référence d'Omar : 36 critiques et 243 hautes. L'écart peut venir de la version de l'opérateur, de la date du scan ou des Jobs terminés ; la cause n'est pas vérifiée.
+- Limite : l'attente s'arrête au premier rapport, donc le comptage peut être incomplet. À revoir si l'écart gêne.
+- Coût : jusqu'à 15 minutes de cluster en plus par cycle (environ 0,10 $).
