@@ -40,3 +40,8 @@ Erreurs rencontrées pendant la mise en place de la CI, et ce qui les a réglée
 - Cause : le statement `IamRoles` ne couvrait que les rôles `pds-eks-cluster-*` et `default-eks-node-group-*`, pas les rôles liés au service EKS.
 - Solution : statement `IamRolesLiesEks`, limité aux deux rôles liés `AWSServiceRoleForAmazonEKS` et `AWSServiceRoleForAmazonEKSNodegroup` (PR #27).
 - Méthode : la politique n'avait jamais été testée sur AWS. Chaque refus coûte un cycle d'environ 18 minutes. Après un échec, vérifier d'abord que tout est détruit (state, clusters, NAT, IP élastiques, volumes, journaux), puis décoder le message et lire CloudTrail avant de corriger.
+
+## 2026-12-07 — Run `compliance-scan` interrompu : cluster, journal et alias KMS laissés hors du state
+- Cause : un run lancé pour tester la courbe a été supprimé en plein apply. Le cluster `pds-eks` est resté actif hors du state, le `destroy` de la CI ne l'a pas retiré, et `terraform destroy` en local a échoué en `DependencyViolation` (interface réseau EKS qui retenait le sous-réseau et le groupe de sécurité).
+- Solution : attendre la disparition du cluster, relancer `terraform destroy` (10 ressources), puis supprimer à la main le journal `/aws/eks/pds-eks/cluster` (vide) et l'alias KMS `alias/eks/pds-eks`. La clé était déjà en `PendingDeletion`.
+- Règle : ne jamais annuler ni supprimer un run `compliance-scan` en cours. Après un cycle interrompu, vérifier cluster, NAT, IP, volumes, journaux et alias KMS avant le suivant, sinon l'`apply` échoue avec « already exists ».
