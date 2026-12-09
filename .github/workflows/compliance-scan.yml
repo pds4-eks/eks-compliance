@@ -136,11 +136,15 @@ jobs:
           helm upgrade --install trivy-operator aqua/trivy-operator \
             --version "$CHART_VERSION" --namespace trivy-system --create-namespace \
             --set "trivy.ignoreUnfixed=true" --wait --timeout 5m
+          prev=-1; stable=0
           for i in $(seq 1 90); do
             n=$(kubectl get vulnerabilityreports -n goat-secure --no-headers 2>/dev/null | wc -l)
-            [ "$n" -ge 1 ] && echo "$n rapport(s) prêts" && break
+            if [ "$n" -ge 1 ] && [ "$n" -eq "$prev" ]; then stable=$((stable+1)); else stable=0; fi
+            [ "$stable" -ge 6 ] && echo "$n rapport(s) stables" && break
+            prev=$n
             sleep 10
           done
+          kubectl get vulnerabilityreports -n goat-secure -o wide || true
 
       - name: Lancer les scans
         working-directory: .
