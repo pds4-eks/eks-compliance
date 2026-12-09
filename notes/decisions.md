@@ -61,6 +61,6 @@ Le scan `trivy config` de la CI ignore trois alertes, listées dans `.trivyignor
 - Décision : `compliance-scan` installe Trivy Operator (chart `0.39.0`, épinglé) avec Helm, après le déploiement du portail et avant `run-scans.sh`. Le rapport affiche donc les CVE au lieu de « non mesuré ».
 - Hors du portail : l'opérateur est installé directement par le workflow, il ne passe pas par `gate.py`. Il crée des objets que le portail refuserait (CRD, RBAC). C'est voulu : le portail contrôle les workloads applicatifs, pas les outils d'audit.
 - Échec toléré : l'étape a `continue-on-error`. Si l'installation échoue, le rapport retombe sur « non mesuré » et le `destroy` n'est pas touché.
-- Mesure du 2026-12-08 : 49 critiques et 347 hautes. Référence d'Omar : 36 critiques et 243 hautes. L'écart peut venir de la version de l'opérateur, de la date du scan ou des Jobs terminés ; la cause n'est pas vérifiée.
-- Limite : l'attente s'arrête au premier rapport, donc le comptage peut être incomplet. À revoir si l'écart gêne.
-- Coût : jusqu'à 15 minutes de cluster en plus par cycle (environ 0,10 $).
+- Mesure du 2026-12-08 : 49 critiques et 347 hautes. Référence d'Omar : 36 critiques et 243 hautes. Les conteneurs scannés diffèrent : le cycle inclut les deux Jobs (`batch-check`, `hidden-in-layers`) que l'audit d'Omar n'avait pas scannés, et ne contient pas `kubernetes-goat-home`. La version du chart d'Omar n'est pas connue.
+- Limite : 8 conteneurs sur 9 ont été scannés (`kubernetes-goat-home` est absent). L'attente s'arrête au premier rapport, ce qui est compatible avec un scan encore en cours, mais la cause n'est pas vérifiée. Le total des CVE est donc incomplet.
+- Coût : l'étape a duré 2 min 13 s sur le cycle du 2026-12-08 (la boucle d'attente est plafonnée à 15 min), soit environ 0,01 $ au tarif de 0,35 $/h du cluster. Estimation, pas une facture.
