@@ -9,6 +9,11 @@ module "eks" {
   cluster_name    = var.cluster_name
   cluster_version = var.cluster_version
 
+  # Sans cette ligne, AWS applique le support étendu (facturé en plus).
+  cluster_upgrade_policy = {
+    support_type = "STANDARD"
+  }
+
   # Réseau : les noeuds vivent dans les sous-réseaux PRIVES.
   vpc_id     = aws_vpc.main.id
   subnet_ids = aws_subnet.private[*].id
