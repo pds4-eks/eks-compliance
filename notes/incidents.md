@@ -45,3 +45,13 @@ Erreurs rencontrées pendant la mise en place de la CI, et ce qui les a réglée
 - Cause : un run lancé pour tester la courbe a été supprimé en plein apply. Le cluster `pds-eks` est resté actif hors du state, le `destroy` de la CI ne l'a pas retiré, et `terraform destroy` en local a échoué en `DependencyViolation` (interface réseau EKS qui retenait le sous-réseau et le groupe de sécurité).
 - Solution : attendre la disparition du cluster, relancer `terraform destroy` (10 ressources), puis supprimer à la main le journal `/aws/eks/pds-eks/cluster` (vide) et l'alias KMS `alias/eks/pds-eks`. La clé était déjà en `PendingDeletion`.
 - Règle : ne jamais annuler ni supprimer un run `compliance-scan` en cours. Après un cycle interrompu, vérifier cluster, NAT, IP, volumes, journaux et alias KMS avant le suivant, sinon l'`apply` échoue avec « already exists ».
+
+## GitHub Pages indisponible quand le dépôt est privé
+- Constat : Pages ne pouvait pas être activé tant que le dépôt était privé (offre gratuite, erreur HTTP 422). Le dépôt était public la veille et est passé en privé sans que l'on sache qui a changé la visibilité ni pourquoi.
+- Résolution : dépôt repassé en public, Pages réactivé (`build_type=workflow`), puis rejeu du seul job `publier` (sans coût AWS). La page répond et le rapport ne contient ni ID de compte, ni ARN, ni IP.
+- À retenir : ne pas changer la visibilité du dépôt sans en parler à l'équipe. Un dépôt public expose aussi l'historique git et les journaux des runs.
+
+## Verrou du state Terraform après l'annulation d'un run
+- Constat : un run de `compliance-scan` a été annulé pendant l'`apply` (2026-12-07, verrou créé à 08:41 UTC par le runner). Le runner a été arrêté avant de libérer le verrou et avant que le cluster soit détruit : le cluster `pds-eks`, un NAT gateway, une IP élastique et un log group sont restés (52 ressources dans le state), soit environ 0,40 $/h. Un `terraform destroy` local échouait avec « Error acquiring the state lock » (HTTP 412).
+- Résolution : vérification qu'aucun run n'était `in_progress` ni `queued`, `terraform force-unlock` avec l'ID du verrou, puis `terraform destroy` en local. Contrôle final : state à 0, aucun cluster, NAT ni IP élastique.
+- À retenir : ne jamais annuler ni supprimer un run en cours. Si un run doit être arrêté, laisser le job `destroy` finir. Ne forcer le déverrouillage qu'après avoir vérifié qu'aucun run n'écrit sur le state, puis contrôler les ressources restantes à la main.
