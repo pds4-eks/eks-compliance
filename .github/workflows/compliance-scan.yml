@@ -64,6 +64,11 @@ jobs:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
+      - name: Masquer l'ID du compte AWS dans les journaux
+        run: |
+          ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+          echo "::add-mask::$ACCOUNT"
+
       - name: Fichier backend (bucket lu dans une variable du dépôt)
         run: |
           cat > backend.hcl <<EOF
@@ -248,6 +253,11 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
+
+      - name: Masquer l'ID du compte AWS dans les journaux
+        run: |
+          ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+          echo "::add-mask::$ACCOUNT"
 
       - name: Fichier backend
         run: |
