@@ -19,5 +19,10 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
 
+      - name: Masquer l'ID du compte AWS dans les journaux
+        run: |
+          ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+          echo "::add-mask::$ACCOUNT"
+
       - name: Qui suis-je pour AWS ?
         run: aws sts get-caller-identity --query Arn --output text
