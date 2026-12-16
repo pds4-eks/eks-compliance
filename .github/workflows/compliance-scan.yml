@@ -116,7 +116,7 @@ jobs:
         run: |
           python3 -c "import yaml" 2>/dev/null || sudo apt-get install -y python3-yaml
           curl -fsSL https://raw.githubusercontent.com/kubescape/kubescape/master/install.sh -o install-kubescape.sh
-          RELEASE="${KUBESCAPE_VERSION}" bash install-kubescape.sh
+          bash install-kubescape.sh -v "${KUBESCAPE_VERSION}"
           echo "$HOME/.kubescape/bin" >> "$GITHUB_PATH"
           "$HOME/.kubescape/bin/kubescape" version | grep -q "${KUBESCAPE_VERSION#v}"
 
