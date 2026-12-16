@@ -235,11 +235,18 @@ jobs:
     needs: cluster-et-audit
     if: always() && needs.cluster-et-audit.outputs.owned == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 100 # 60 min d'attente + 40 min de destruction
     defaults:
       run:
         working-directory: terraform
     steps:
+      # Le cluster reste allumé pendant cette heure (~0,35 $ de plus).
+      # Ne jamais annuler le run pendant l'attente : le cluster resterait allumé.
+      - name: Attendre 1 h avant la destruction (vérification dans AWS)
+        run: |
+          echo "Cluster conservé 1 h pour vérification dans AWS. Destruction à partir de $(date -u -d '+60 minutes' '+%H:%M') UTC."
+          sleep 3600
+
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
