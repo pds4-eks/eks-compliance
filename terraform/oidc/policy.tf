@@ -130,6 +130,8 @@ data "aws_iam_policy_document" "ci" {
       "ecr:TagResource", "ecr:UntagResource", "ecr:ListTagsForResource",
       "ecr:GetRepositoryPolicy", "ecr:GetLifecyclePolicy",
       "ecr:BatchDeleteImage", "ecr:ListImages", "ecr:DescribeImages",
+      "ecr:BatchCheckLayerAvailability", "ecr:InitiateLayerUpload",
+      "ecr:UploadLayerPart", "ecr:CompleteLayerUpload", "ecr:PutImage",
     ]
     resources = ["arn:${local.part}:ecr:${var.region}:${local.acct}:repository/pds-app"]
   }
