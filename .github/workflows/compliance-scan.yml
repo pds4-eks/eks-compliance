@@ -243,6 +243,7 @@ jobs:
       # Le cluster reste allumé pendant cette heure (~0,35 $ de plus).
       # Ne jamais annuler le run pendant l'attente : le cluster resterait allumé.
       - name: Attendre 1 h avant la destruction (vérification dans AWS)
+        working-directory: .
         run: |
           echo "Cluster conservé 1 h pour vérification dans AWS. Destruction à partir de $(date -u -d '+60 minutes' '+%H:%M') UTC."
           sleep 3600
