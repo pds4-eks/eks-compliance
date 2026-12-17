@@ -116,7 +116,7 @@ jobs:
         run: |
           python3 -c "import yaml" 2>/dev/null || sudo apt-get install -y python3-yaml
           curl -fsSL https://raw.githubusercontent.com/kubescape/kubescape/master/install.sh -o install-kubescape.sh
-          RELEASE="${KUBESCAPE_VERSION}" bash install-kubescape.sh
+          bash install-kubescape.sh -v "${KUBESCAPE_VERSION}"
           echo "$HOME/.kubescape/bin" >> "$GITHUB_PATH"
           "$HOME/.kubescape/bin/kubescape" version | grep -q "${KUBESCAPE_VERSION#v}"
 
@@ -150,6 +150,37 @@ jobs:
             sleep 10
           done
           kubectl get vulnerabilityreports -n goat-secure -o wide || true
+
+      - name: Pousser dans ECR les images sans CVE critique (pds-app)
+        working-directory: .
+        continue-on-error: true
+        run: |
+          kubectl get vulnerabilityreports -n goat-secure -o json \
+            | jq -r '.items[] | select(.report.summary.criticalCount == 0) | "\(.report.artifact.repository):\(.report.artifact.tag)"' \
+            | sort -u > /tmp/images.txt
+          if [ ! -s /tmp/images.txt ]; then
+            echo "Aucune image à pousser (pas de mesure Trivy, ou toutes ont des CVE critiques)"
+            exit 0
+          fi
+          echo "Images sans CVE critique :"; cat /tmp/images.txt
+          ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+          echo "::add-mask::$ACCOUNT"
+          REGISTRY="${ACCOUNT}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+          aws ecr get-login-password --region "$AWS_REGION" \
+            | docker login --username AWS --password-stdin "$REGISTRY"
+          while read -r IMG; do
+            [ -n "$IMG" ] || continue
+            TAG=$(echo "$IMG" | sed 's#[/:]#-#g' | cut -c1-128)
+            if docker pull "$IMG" \
+               && docker tag "$IMG" "${REGISTRY}/pds-app:${TAG}" \
+               && docker push "${REGISTRY}/pds-app:${TAG}"; then
+              echo "poussée : $TAG"
+            else
+              echo "échec pour $IMG, on continue"
+            fi
+          done < /tmp/images.txt
+          aws ecr list-images --repository-name pds-app --region "$AWS_REGION" \
+            --query 'length(imageIds)' --output text
 
       - name: Lancer les scans
         working-directory: .
@@ -236,18 +267,11 @@ jobs:
     needs: cluster-et-audit
     if: always() && needs.cluster-et-audit.outputs.owned == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 100 # 60 min d'attente + 40 min de destruction
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: terraform
     steps:
-      # Le cluster reste allumé pendant cette heure (~0,35 $ de plus).
-      # Ne jamais annuler le run pendant l'attente : le cluster resterait allumé.
-      - name: Attendre 1 h avant la destruction (vérification dans AWS)
-        run: |
-          echo "Cluster conservé 1 h pour vérification dans AWS. Destruction à partir de $(date -u -d '+60 minutes' '+%H:%M') UTC."
-          sleep 3600
-
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
