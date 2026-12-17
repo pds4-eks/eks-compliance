@@ -132,6 +132,7 @@ data "aws_iam_policy_document" "ci" {
       "ecr:BatchDeleteImage", "ecr:ListImages", "ecr:DescribeImages",
       "ecr:BatchCheckLayerAvailability", "ecr:InitiateLayerUpload",
       "ecr:UploadLayerPart", "ecr:CompleteLayerUpload", "ecr:PutImage",
+      "ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer",
     ]
     resources = ["arn:${local.part}:ecr:${var.region}:${local.acct}:repository/pds-app"]
   }
