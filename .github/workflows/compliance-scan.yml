@@ -151,36 +151,34 @@ jobs:
           done
           kubectl get vulnerabilityreports -n goat-secure -o wide || true
 
-      - name: Pousser dans ECR les images sans CVE critique (pds-app)
+      - name: Pousser dans ECR les images déployées (pds-app)
         working-directory: .
         continue-on-error: true
         run: |
-          kubectl get vulnerabilityreports -n goat-secure -o json \
-            | jq -r '.items[] | select(.report.summary.criticalCount == 0) | "\(.report.artifact.repository):\(.report.artifact.tag)"' \
+          kubectl get pods -n goat-secure \
+            -o jsonpath='{range .items[*]}{range .spec.containers[*]}{.image}{"\n"}{end}{end}' \
             | sort -u > /tmp/images.txt
-          if [ ! -s /tmp/images.txt ]; then
-            echo "Aucune image à pousser (pas de mesure Trivy, ou toutes ont des CVE critiques)"
-            exit 0
-          fi
-          echo "Images sans CVE critique :"; cat /tmp/images.txt
+          echo "Images déployées :"; cat /tmp/images.txt
           ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
           echo "::add-mask::$ACCOUNT"
           REGISTRY="${ACCOUNT}.dkr.ecr.${AWS_REGION}.amazonaws.com"
           aws ecr get-login-password --region "$AWS_REGION" \
             | docker login --username AWS --password-stdin "$REGISTRY"
+          DATE=$(date +%Y%m%d)
           while read -r IMG; do
             [ -n "$IMG" ] || continue
-            TAG=$(echo "$IMG" | sed 's#[/:]#-#g' | cut -c1-128)
-            if docker pull "$IMG" \
+            NAME=$(basename "${IMG%%[:@]*}" | sed 's/^k8s-goat-//')
+            TAG="${NAME}-${DATE}"
+            if docker pull -q "$IMG" \
                && docker tag "$IMG" "${REGISTRY}/pds-app:${TAG}" \
-               && docker push "${REGISTRY}/pds-app:${TAG}"; then
+               && docker push -q "${REGISTRY}/pds-app:${TAG}"; then
               echo "poussée : $TAG"
             else
               echo "échec pour $IMG, on continue"
             fi
           done < /tmp/images.txt
           aws ecr list-images --repository-name pds-app --region "$AWS_REGION" \
-            --query 'length(imageIds)' --output text
+            --query 'imageIds[].imageTag' --output text
 
       - name: Lancer les scans
         working-directory: .
