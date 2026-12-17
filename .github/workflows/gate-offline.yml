@@ -28,7 +28,7 @@ jobs:
       - name: Installer Kubescape (version épinglée)
         run: |
           curl -fsSL https://raw.githubusercontent.com/kubescape/kubescape/master/install.sh -o install-kubescape.sh
-          RELEASE="${KUBESCAPE_VERSION}" bash install-kubescape.sh
+          bash install-kubescape.sh -v "${KUBESCAPE_VERSION}"
           echo "$HOME/.kubescape/bin" >> "$GITHUB_PATH"
 
       - name: Vérifier la version de Kubescape
