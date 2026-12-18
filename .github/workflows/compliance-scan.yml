@@ -2,11 +2,11 @@ name: compliance-scan
 
 # Lancement MANUEL : crée un vrai cluster EKS (~0,35 $/h), déploie par le portail,
 # scanne, génère le rapport, ouvre une issue sous le seuil, puis détruit dans tous les cas.
-# Cron : lundi 6 h UTC (7 h à Tunis). Sans confirmation humaine : les garde-fous
+# Cron : dimanche 6 h UTC (7 h à Tunis). Sans confirmation humaine : les garde-fous
 # (state vide exigé, plan sans destruction, destroy garanti) font foi.
 on:
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "0 6 * * 0"
   workflow_dispatch:
     inputs:
       confirmer:
@@ -262,14 +262,22 @@ jobs:
   # Ne détruit que si CE run a vérifié que le state était vide avant de créer.
   # Attend 1 h avant de détruire, pour laisser le temps de vérifier dans AWS.
   destroy:
-    needs: cluster-et-audit
+    needs: [cluster-et-audit, publier]
     if: always() && needs.cluster-et-audit.outputs.owned == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60 # 20 min d'attente + 40 min de destruction
     defaults:
       run:
         working-directory: terraform
     steps:
+      # Le cluster reste allumé 20 min après la publication (~0,12 $ de plus).
+      # Ne jamais annuler le run pendant l'attente : le cluster resterait allumé.
+      - name: Attendre 20 min avant la destruction (vérification dans AWS)
+        working-directory: .
+        run: |
+          echo "Cluster conservé 20 min pour vérification dans AWS. Destruction à partir de $(date -u -d '+20 minutes' '+%H:%M') UTC."
+          sleep 1200
+
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
