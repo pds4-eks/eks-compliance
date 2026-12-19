@@ -75,6 +75,18 @@ data "aws_iam_policy_document" "ci" {
   }
 
   statement {
+    sid       = "EquipeIpsCloudTrail"
+    actions   = ["cloudtrail:LookupEvents"]
+    resources = ["*"]
+  }
+
+  statement {
+    sid       = "EquipeMembres"
+    actions   = ["iam:GetGroup"]
+    resources = ["arn:${local.part}:iam::${local.acct}:group/pds-equipe"]
+  }
+
+  statement {
     sid       = "KmsCreation"
     actions   = ["kms:CreateKey", "kms:ListAliases"]
     resources = ["*"]
