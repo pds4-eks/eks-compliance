@@ -2,8 +2,6 @@
 # On utilise le module communautaire, qui crée pour nous les rôles IAM, les groupes de
 # sécurité, le fournisseur OIDC et le groupe de noeuds.
 
-data "aws_caller_identity" "acces" {}
-
 module "eks" {
   source  = "terraform-aws-modules/eks/aws"
   version = "~> 20.0" # toute 20.x : la 21 exigerait le provider AWS 6
@@ -27,19 +25,6 @@ module "eks" {
 
   # Le créateur du cluster (vous) devient administrateur.
   enable_cluster_creator_admin_permissions = true
-
-  # Lecture seule pour l'équipe, via un rôle permanent (créé dans terraform/oidc)
-  access_entries = {
-    viewer = {
-      principal_arn = "arn:aws:iam::${data.aws_caller_identity.acces.account_id}:role/pds-eks-viewer"
-      policy_associations = {
-        view = {
-          policy_arn   = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSAdminViewPolicy"
-          access_scope = { type = "cluster" }
-        }
-      }
-    }
-  }
 
   # --- Journaux d'audit du plan de contrôle, conservés 7 jours (coût limité) -----------
   cluster_enabled_log_types              = ["api", "audit", "authenticator"]
