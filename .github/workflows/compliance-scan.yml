@@ -2,11 +2,11 @@ name: compliance-scan
 
 # Lancement MANUEL : crée un vrai cluster EKS (~0,35 $/h), déploie par le portail,
 # scanne, génère le rapport, ouvre une issue sous le seuil, puis détruit dans tous les cas.
-# Cron : dimanche 6 h UTC (7 h à Tunis). Sans confirmation humaine : les garde-fous
+# Cron : dimanche 6 h 23 UTC (7 h 23 à Tunis), minute creuse : GitHub retarde ou saute les heures rondes. Sans confirmation humaine : les garde-fous
 # (state vide exigé, plan sans destruction, destroy garanti) font foi.
 on:
   schedule:
-    - cron: "0 6 * * 0"
+    - cron: "23 6 * * 0"
   workflow_dispatch:
     inputs:
       confirmer:
